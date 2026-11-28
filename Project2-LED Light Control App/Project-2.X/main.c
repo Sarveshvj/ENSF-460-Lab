@@ -50,15 +50,19 @@
 
 
 
-#include "clkChange.h"                   
-
+#include "clkChange.h"
+#include "PWM.h"       
+#include "Blink.h"     
+#include "ADC.h"      
+#include "IOs.h"      
+#include "FSM.h"      
 
 int main(void)
 {
     newClk(8);                           
     AD1PCFG = 0xFFFF;                    // all pins digital
 
-   
+    
 
    
 

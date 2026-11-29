@@ -15,4 +15,3 @@
 uint16_t do_ADC(void);
 
 #endif	/* ADC_H */
-

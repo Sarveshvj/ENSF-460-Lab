@@ -29,6 +29,5 @@ void Disp2Hex(unsigned int);
 void Disp2Hex32(unsigned long int);
 void Disp2String(char*);
 void Disp2Dec(unsigned int);
-
+void SendData(unsigned int firstNum, unsigned int secondNum);
 #endif	/* UART2_H */
-

@@ -9,7 +9,7 @@
 #include "xc.h"
 #include "math.h"
 #include "string.h"
-
+#include <stdio.h>
 #include "UART2.h"
 
 
@@ -217,5 +217,40 @@ void Disp2String(char *str) //Displays String of characters
     // XmitUART2(0x0A,2);  //LF
     // XmitUART2(0x0D,1);  //CR 
     
+    return;
+}
+
+
+void SendData(unsigned int firstNum, unsigned int secondNum)
+{
+    char dataString[20];
+    unsigned int i;
+
+    //convert data to a string and put it in sataString
+    sprintf(dataString, "%u,%u\n", firstNum, secondNum);
+
+    //initialize UART
+    InitUART2();
+    IEC1bits.U2TXIE = 0;
+
+    //send data to python, run each one in the string
+    for (i = 0; dataString[i] != '\0'; i++)
+    {
+        while (U2STAbits.UTXBF == 1)
+        {
+        }
+
+        U2TXREG = dataString[i];
+    }
+
+    //wait till all data is sent
+    while (U2STAbits.TRMT == 0)
+    {
+    }
+
+    //turn off UART
+    U2MODEbits.UARTEN = 0;
+    IFS1bits.U2TXIF = 0;
+
     return;
 }

@@ -26,7 +26,7 @@ void FSM_Run(void) {
         uint16_t adc = do_ADC();
         uint8_t pct = (uint8_t)((adc * 100UL) / 1023UL);
 
-        // P2's Blink module expects the current ADC duty in this global variable
+        // Blink module expects the current ADC duty in this global variable
         adcDuty = pct;
 
         // Adjust brightness for ON mode and not blinking

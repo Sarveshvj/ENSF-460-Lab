@@ -56,7 +56,7 @@
 #include "Blink.h"
 #include "UART2.h"
 #include "FSM.h"
-
+#include "ADC.h"
 int main(void)
 {
     newClk(8);                           

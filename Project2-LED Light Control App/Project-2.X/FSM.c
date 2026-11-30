@@ -35,7 +35,6 @@ void FSM_Run(void) {
         }
 
         uint8_t e = ioEvents;
-        if (e == 0) continue;
 
         // PB1: Toggle ON/OFF or swap LEDs
         if (e & EVT_PB1_CLICK) {
@@ -50,7 +49,7 @@ void FSM_Run(void) {
                 PWM_Stop();
                 transmitting = 0;
                 state = ST_OFF;
-                newClk(32);
+                //newClk(32);
             }
         }
         if (e & EVT_PB1_LONG) {
@@ -78,7 +77,7 @@ void FSM_Run(void) {
                 Blink_Stop();
                 PWM_Stop();
                 state = ST_OFF;
-                newClk(32);
+                //newClk(32);
             }
         }
 
@@ -92,23 +91,11 @@ void FSM_Run(void) {
             }
         }
 
-        // Send UART Data (>2Hz, set to 10Hz)
+        // Send UART data every 100 ms
         if (transmitting && (g_msTick - lastTx >= 100)) {
             lastTx = g_msTick;
-            uint8_t outPct;
-            
-            // Calculate transmitted intensity (0 if in OFF phase of blink)
-            if (state == ST_BLINK_ON) 
-                outPct = (dutyCycle > 0) ? pct : 0;
-            else if (state == ST_BLINK_OFF)
-                outPct = (dutyCycle > 0) ? 100 : 0;
-            else if (state == ST_ON_LED1 || state == ST_ON_LED2)
-                outPct = pct;
-            else
-                outPct = 0;
-            
-            // Use P3's SendData function
-            SendData(outPct, adc);
+
+            SendData(adc, dutyCycle);
         }
     }
 }

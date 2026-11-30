@@ -26,7 +26,7 @@ void PWM_Init(void) {
     T1CON = 0;     
     T1CONbits.TCS   = 0;
     T1CONbits.TCKPS = 0b00;  // 1:1
-    PR1 = 39;
+    PR1 = 159;
     TMR1 = 0;
 
     IPC0bits.T1IP = 4;  

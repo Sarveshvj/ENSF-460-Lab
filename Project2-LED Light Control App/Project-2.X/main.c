@@ -51,25 +51,24 @@
 
 
 #include "clkChange.h"
-#include "PWM.h"       
-#include "Blink.h"     
-#include "ADC.h"      
-#include "IOs.h"      
-#include "FSM.h"      
-
+#include "IOs.h"
+#include "PWM.h"
+#include "Blink.h"
+#include "UART2.h"
+#include "FSM.h"
+#include "ADC.h"
 int main(void)
 {
     newClk(8);                           
-    AD1PCFG = 0xFFFF;                    // all pins digital
-
+    AD1PCFG = 0xFFFF;                    
+    AD1PCFGbits.PCFG4 = 0;               
     
+    IOinit();                            // P1
+    PWM_Init();                          // P2
+    Blink_Init();                        // P2
+    InitUART2();                         // P3
 
-   
+    FSM_Run(); // P1
 
-    while (1) {
-        Idle();                          // CPU sleeps until ANY interrupt
-
-        
-    }
     return 0;
 }

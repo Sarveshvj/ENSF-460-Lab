@@ -31,4 +31,3 @@ void Disp2String(char*);
 void Disp2Dec(unsigned int);
 void SendData(unsigned int firstNum, unsigned int secondNum);
 #endif	/* UART2_H */
-

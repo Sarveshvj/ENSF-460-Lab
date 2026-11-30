@@ -11,6 +11,7 @@
 
 // Global: current duty cycle 0-100%, read by UART to send to Python
 extern volatile uint8_t dutyCycle;
+extern volatile uint8_t activeLED;
 
 void PWM_Init(void);             // Setup timer + LED pins
 void PWM_SetDuty(uint8_t pct);   // Set duty cycle 0-100

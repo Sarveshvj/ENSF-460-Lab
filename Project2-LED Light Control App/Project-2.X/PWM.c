@@ -15,6 +15,9 @@ volatile uint8_t dutyCycle = 0;
 volatile uint8_t activeLED = 1;  // 1=LED1(RB9), 2=LED2(RA6)
 static volatile uint8_t pwmCounter = 0;
 
+volatile uint32_t g_msTick = 0;
+static volatile uint8_t msCounter = 0;
+
 void PWM_Init(void) {
     // Set both LED pins as outputs and LOW to start.
     LED1_TRIS = 0;  LED1_LAT = 0;
@@ -51,6 +54,10 @@ void PWM_Stop(void) {
 
 void __attribute__((interrupt, no_auto_psv)) _T1Interrupt(void) {
     IFS0bits.T1IF = 0;
+    if (++msCounter >= 25) {
+        msCounter = 0;
+        g_msTick++;
+    }
     if (++pwmCounter >= 100) pwmCounter = 0;
     uint8_t on = (pwmCounter < dutyCycle);    // 1 during ON phase, 0 during OFF phase
     LED1_LAT = on & (activeLED == 1);         // HIGH only if: ON phase AND LED1 is active
